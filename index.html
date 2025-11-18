@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Gen AI Chat</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="app d-flex">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar d-flex flex-column">
+                <div
+                    class="d-flex align-items-center justify-content-between mb-3">
+                    <h1 class="h5 m-0 fw-semibold">Conversations</h1>
+                    <button id="newChat"
+                        class="btn btn-primary btn-sm">New</button>
+                </div>
+                <ul id="historyList"
+                    class="list-unstyled flex-grow-1 overflow-auto mb-0"></ul>
+                <div class="sidebar-footer small  pt-2">Local storage
+                    history</div>
+            </aside>
+
+            <!-- Main -->
+            <main class="main d-flex flex-column">
+                <header class="toolbar d-flex align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="modelSelect"
+                            class="form-label m-0 small ">Model</label>
+                        <select id="modelSelect"
+                            class="form-select form-select-sm w-auto">
+                            <option value="gpt-4.1-mini">OpenAI
+                                GPT‑4.1‑mini (via server)</option>
+                            <option
+                                value="moonshotai/Kimi-K2-Thinking:novita">HuggingFace
+                                Router</option>
+                        </select>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <span id="statusDot" class="status-dot"></span>
+                        <span id="statusText"
+                            class="small ">Idle</span>
+                    </div>
+                </header>
+
+                <section id="chatBox"
+                    class="chat flex-grow-1 overflow-auto"></section>
+
+                <footer class="composer">
+                    <div class="input-wrap">
+                        <textarea id="userInput" rows="1"
+                            placeholder="Send a message... (Shift+Enter for newline)"></textarea>
+                        <div class="actions">
+                            <button id="sendBtn"
+                                class="btn btn-success btn-sm">Send</button>
+                            <button id="editBtn"
+                                class="btn btn-outline-secondary btn-sm">Edit
+                                Last</button>
+                            <button id="deleteBtn"
+                                class="btn btn-outline-danger btn-sm">Clear</button>
+                            <button id="regenBtn"
+                                class="btn btn-outline-info btn-sm">Regen</button>
+                        </div>
+                    </div>
+                    <div class="hint small ">Responses are generated
+                        by your configured providers through the local
+                        proxy.</div>
+                </footer>
+            </main>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
